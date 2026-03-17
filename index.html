@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Skill Viewer</title>
+  <meta name="description" content="Dashboard interativo para visualizar todas as skills do Antigravity organizadas por categorias." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#logo-grad)" stroke-width="2.5" />
+            <path d="M20 6 L20 34" stroke="url(#logo-grad)" stroke-width="1.5" opacity="0.3" />
+            <path d="M6 20 L34 20" stroke="url(#logo-grad)" stroke-width="1.5" opacity="0.3" />
+            <circle cx="20" cy="20" r="5" fill="url(#logo-grad)" />
+            <circle cx="20" cy="10" r="2.5" fill="url(#logo-grad)" opacity="0.7" />
+            <circle cx="20" cy="30" r="2.5" fill="url(#logo-grad)" opacity="0.7" />
+            <circle cx="10" cy="20" r="2.5" fill="url(#logo-grad)" opacity="0.7" />
+            <circle cx="30" cy="20" r="2.5" fill="url(#logo-grad)" opacity="0.7" />
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#c084fc" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Antigravity Skills</h1>
+          <p class="subtitle" id="stats-line">Carregando catálogo...</p>
+        </div>
+      </div>
+      <div class="search-section">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+          </svg>
+          <input type="text" id="search-input" placeholder="Buscar skills por nome ou descrição..." autocomplete="off" />
+          <kbd class="search-shortcut" id="search-shortcut">Ctrl+K</kbd>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category pills -->
+  <nav id="category-nav">
+    <div class="category-pills" id="category-pills">
+      <!-- Populated by JS -->
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main-content">
+    <div id="skills-container">
+      <!-- Populated by JS -->
+    </div>
+    <div id="empty-state" class="empty-state" style="display: none;">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+        <circle cx="40" cy="40" r="36" stroke="#4b5563" stroke-width="2" stroke-dasharray="6 4" />
+        <path d="M28 32 L40 44 L52 32" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p>Nenhuma skill encontrada para "<span id="empty-query"></span>"</p>
+    </div>
+  </main>
+
+  <!-- Skill detail modal -->
+  <div id="skill-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" id="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+      </button>
+      <div class="modal-badge" id="modal-badge"></div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-description"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
